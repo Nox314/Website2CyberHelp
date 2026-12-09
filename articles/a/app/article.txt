@@ -1,0 +1,11 @@
+Definition
+An app is an abbreviation for “application software” and refers to software that performs specific tasks on digital devices such as smartphones or tablets.
+Term and Origin
+Abbreviation: “App” stands for “application software” or the German word “Applikation".
+Technical Term: It is a technical term for computer programs that function as mobile applications.
+Function and Devices
+Tasks: Apps are software programs that perform specific tasks or functions on digital devices.
+Platforms: They can be downloaded and used on smartphones, tablets, and other digital devices.
+Acquisition and Availability
+Acquisition: Apps are typically obtained from so-called app stores.
+Type: They are small programs specifically designed for mobile use. 
