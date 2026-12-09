@@ -33,3 +33,21 @@ if (navToggle && navContent) {
         }
     });
 }
+
+Promise.all([
+    fetch("./articles/new/title.txt").then((response) => {
+        if (!response.ok) throw new Error("Could not load the article title.");
+        return response.text();
+    }),
+    fetch("./articles/new/description.txt").then((response) => {
+        if (!response.ok) throw new Error("Could not load the article description.");
+        return response.text();
+    })
+    ]).then(([title, description]) => {
+        document.querySelector("#latest-article-title").textContent = title.trim();
+        document.querySelector("#latest-article-description").textContent = description.trim();
+    }).catch((error) => {
+        console.error("Unable to load the latest article from articles/new/:", error);
+        document.querySelector("#latest-article-title").textContent = "Latest article unavailable";
+        document.querySelector("#latest-article-description").textContent = "Please try again later.";
+});
