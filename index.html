@@ -9,15 +9,31 @@
     <link rel="icon" href="./images/favicon.ico" type="image/x-icon">
 </head>
 <body>
-    <nav>
-        <ul>
-            <li><a href="index.html" class="active">Home</a></li>
-            <li><a href="lexicon.html">Lexicon</a></li>
-            <li><a href="forum.html">Forum</a></li>
-            <li><a href="about.html">About</a></li>
-            <input type="text" placeholder="Search...">
-        </ul>
+    <nav class="site-nav" aria-label="Main navigation">
+        <div class="nav-inner">
+            <a class="brand" href="index.html" aria-label="CyberHelp home">Cyber<span>Help</span></a>
+
+            <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="primary-navigation" aria-label="Open navigation menu">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+
+            <div class="nav-content" id="primary-navigation">
+                <ul class="nav-links">
+                    <li><a href="index.html" class="active" aria-current="page">Home</a></li>
+                    <li><a href="lexicon.html">Lexicon</a></li>
+                    <li><a href="forum.html">Forum</a></li>
+                    <li><a href="about.html">About</a></li>
+                </ul>
+                <form class="nav-search" role="search" action="#">
+                    <label class="visually-hidden" for="site-search">Search CyberHelp</label>
+                    <input id="site-search" type="search" placeholder="Search...">
+                    <button type="submit" aria-label="Submit search">⌕</button>
+                </form>
+            </div>
+        </div>
     </nav>
-    <script src="index.js"></script>
+    <script src="index.js" defer></script>
 </body>
 </html>
