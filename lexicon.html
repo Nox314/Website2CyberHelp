@@ -33,48 +33,20 @@
                 </form>
             </div>
         </div>
+
+        <article class="latest-article" aria-labelledby="latest-article-title">
+            <div class="latest-article-image">
+                <img src="./articles/new/G.JPG" alt="Preview of the latest article">
+            </div>
+            <div class="latest-article-content">
+                <p class="latest-article-label">Latest article</p>
+                <h1 id="latest-article-title">Loading article…</h1>
+                <p id="latest-article-description" aria-live="polite"></p>
+            </div>
+        </article>
     </nav>
 
-    <main class="lexicon-main">
-        <section class="latest-article" aria-labelledby="latest-article-title">
-            <div class="latest-article-copy">
-                <p class="latest-article-label">Newest article</p>
-                <h1 id="latest-article-title">Loading article…</h1>
-                <p id="latest-article-description" class="latest-article-description" aria-live="polite"></p>
-            </div>
-            <div class="latest-article-image-wrap">
-                <img
-                    class="latest-article-image"
-                    src="./articles/new/G.JPG"
-                    alt=""
-                    fetchpriority="high">
-            </div>
-        </section>
-    </main>
-
+    <main class="lexicon-main"></main>
     <script src="index.js" defer></script>
-    <script>
-        const articleFolder = "./articles/new/";
-        const cleanArticleText = (text) => text
-            .replace(/^\s*\d+\|\s?/gm, "")
-            .trim();
-
-        Promise.all([
-            fetch(`${articleFolder}title.txt`).then((response) => {
-                if (!response.ok) throw new Error("Could not load article title");
-                return response.text();
-            }),
-            fetch(`${articleFolder}description.txt`).then((response) => {
-                if (!response.ok) throw new Error("Could not load article description");
-                return response.text();
-            })
-        ]).then(([title, description]) => {
-            document.querySelector("#latest-article-title").textContent = cleanArticleText(title);
-            document.querySelector("#latest-article-description").textContent = cleanArticleText(description);
-        }).catch(() => {
-            document.querySelector("#latest-article-title").textContent = "Newest article";
-            document.querySelector("#latest-article-description").textContent = "The latest article preview is temporarily unavailable.";
-        });
-    </script>
 </body>
 </html>
