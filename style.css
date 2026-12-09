@@ -188,85 +188,81 @@ body {
     border: 0;
 }
 
-.lexicon-main {
-    width: min(100% - 2.5rem, 1200px);
-    margin: 2.5rem auto;
-}
-
-/* This article preview stays in normal document flow; only the navigation is sticky. */
 .latest-article {
     display: grid;
-    grid-template-columns: minmax(0, 1fr) minmax(280px, 0.9fr);
-    min-height: 300px;
-    overflow: hidden;
-    border: 1px solid #dce5ef;
-    border-radius: 1.25rem;
-    background: #f3f8fc;
-    box-shadow: 0 16px 40px rgb(16 27 45 / 10%);
+    grid-template-columns: minmax(150px, 260px) minmax(0, 1fr);
+    align-items: center;
+    gap: clamp(1rem, 3vw, 2rem);
+    width: min(100% - 2.5rem, 1200px);
+    margin: 0 auto;
+    padding: 0.85rem 0 1rem;
+    border-top: 1px solid rgb(255 255 255 / 12%);
 }
 
-.latest-article-copy {
-    align-self: center;
-    padding: clamp(1.5rem, 5vw, 4rem);
+.latest-article-image {
+    height: clamp(100px, 16vw, 160px);
+    overflow: hidden;
+    border-radius: 0.75rem;
+    background: #24344a;
+}
+
+.latest-article-image img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.latest-article-content {
+    min-width: 0;
+    padding: 0.5rem 0;
 }
 
 .latest-article-label {
-    margin: 0 0 0.85rem;
-    color: #087c71;
-    font-size: 0.8rem;
+    margin: 0 0 0.5rem;
+    color: #55d6be;
+    font-size: 0.75rem;
     font-weight: 800;
     letter-spacing: 0.12em;
     text-transform: uppercase;
 }
 
-.latest-article h1 {
+.latest-article-content h1 {
     margin: 0;
-    color: #101b2d;
-    font-size: clamp(1.8rem, 4vw, 3rem);
-    line-height: 1.1;
+    color: #fff;
+    font-size: clamp(1.25rem, 3vw, 2rem);
+    line-height: 1.15;
 }
 
-.latest-article-description {
-    max-width: 55ch;
-    margin: 1rem 0 0;
-    color: #526174;
-    font-size: 1.05rem;
-    line-height: 1.65;
+#latest-article-description {
+    margin: 0.6rem 0 0;
+    color: #d7e0ee;
+    font-size: 0.95rem;
+    line-height: 1.5;
 }
 
-.latest-article-image-wrap {
-    min-height: 300px;
-    overflow: hidden;
-    background: #dce5ef;
-}
-
-.latest-article-image {
-    display: block;
-    width: 100%;
-    height: 100%;
-    min-height: 300px;
-    object-fit: cover;
-    object-position: center;
+.lexicon-main {
+    min-height: 1px;
 }
 
 @media (max-width: 700px) {
-    .lexicon-main {
-        width: min(100% - 2rem, 1200px);
-        margin-block: 1.5rem;
-    }
-
     .latest-article {
-        grid-template-columns: 1fr;
+        grid-template-columns: minmax(100px, 35%) minmax(0, 1fr);
+        gap: 1rem;
+        width: min(100% - 2rem, 1200px);
     }
 
-    .latest-article-copy {
-        padding: 1.75rem;
-    }
-
-    .latest-article-image-wrap,
     .latest-article-image {
-        min-height: 220px;
-        max-height: 320px;
+        height: 120px;
+    }
+
+    .latest-article-content h1 {
+        font-size: 1.25rem;
+    }
+
+    #latest-article-description {
+        font-size: 0.85rem;
+        line-height: 1.4;
     }
 }
 
@@ -278,6 +274,25 @@ body {
 
     .nav-content {
         padding-inline: 1rem;
+    }
+}
+
+@media (max-width: 420px) {
+    .latest-article {
+        grid-template-columns: 90px minmax(0, 1fr);
+        gap: 0.75rem;
+    }
+
+    .latest-article-image {
+        height: 100px;
+    }
+
+    .latest-article-content h1 {
+        font-size: 1.05rem;
+    }
+
+    #latest-article-description {
+        font-size: 0.78rem;
     }
 }
 
