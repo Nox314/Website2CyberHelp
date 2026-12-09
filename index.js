@@ -2,6 +2,12 @@ const navToggle = document.querySelector(".nav-toggle");
 const navContent = document.querySelector("#primary-navigation");
 
 if (navToggle && navContent) {
+    const closeMenu = () => {
+        navToggle.setAttribute("aria-expanded", "false");
+        navToggle.setAttribute("aria-label", "Open navigation menu");
+        navContent.classList.remove("is-open");
+    };
+
     navToggle.addEventListener("click", () => {
         const isOpen = navToggle.getAttribute("aria-expanded") === "true";
         navToggle.setAttribute("aria-expanded", String(!isOpen));
@@ -11,9 +17,19 @@ if (navToggle && navContent) {
 
     navContent.addEventListener("click", (event) => {
         if (event.target.closest(".nav-links a")) {
-            navToggle.setAttribute("aria-expanded", "false");
-            navToggle.setAttribute("aria-label", "Open navigation menu");
-            navContent.classList.remove("is-open");
+            closeMenu();
+        }
+    });
+
+    document.addEventListener("keydown", (event) => {
+        if (event.key === "Escape") {
+            closeMenu();
+        }
+    });
+
+    document.addEventListener("click", (event) => {
+        if (!event.target.closest(".site-nav")) {
+            closeMenu();
         }
     });
 }
