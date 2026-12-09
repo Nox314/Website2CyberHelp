@@ -26,3 +26,12 @@ ul li a:hover {
 ul li a.active {
     background-color: #3134ff;
 }
+
+nav input[type=text] {
+  float: right;
+  padding: 6px;
+  border: none;
+  margin-top: 8px;
+  margin-right: 16px;
+  font-size: 17px;
+}
