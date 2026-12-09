@@ -34,6 +34,39 @@
             </div>
         </div>
     </nav>
+
+    <main class="lexicon-main">
+        <article class="latest-article" aria-labelledby="latest-article-title">
+            <div class="latest-article-image">
+                <img src="./articles/new/G.JPG" alt="Preview of the latest article">
+            </div>
+            <div class="latest-article-content">
+                <p class="latest-article-label">Latest article</p>
+                <h1 id="latest-article-title">Loading article…</h1>
+                <p id="latest-article-description" aria-live="polite"></p>
+            </div>
+        </article>
+    </main>
+
+    <script>
+        Promise.all([
+            fetch("./articles/new/title.txt").then((response) => {
+                if (!response.ok) throw new Error("Could not load the article title.");
+                return response.text();
+            }),
+            fetch("./articles/new/description.txt").then((response) => {
+                if (!response.ok) throw new Error("Could not load the article description.");
+                return response.text();
+            })
+        ]).then(([title, description]) => {
+            document.querySelector("#latest-article-title").textContent = title.trim();
+            document.querySelector("#latest-article-description").textContent = description.trim();
+        }).catch((error) => {
+            console.error("Unable to load the latest article from articles/new/:", error);
+            document.querySelector("#latest-article-title").textContent = "Latest article unavailable";
+            document.querySelector("#latest-article-description").textContent = "Please try again later.";
+        });
+    </script>
     <script src="index.js" defer></script>
 </body>
 </html>
