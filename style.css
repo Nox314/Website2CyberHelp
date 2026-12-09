@@ -243,6 +243,75 @@ body {
 
 .lexicon-main {
     min-height: 1px;
+    padding: clamp(2rem, 6vw, 4.5rem) 1.25rem;
+    background: #f3f6fb;
+}
+
+.lexicon-content {
+    width: min(100%, 900px);
+    margin: 0 auto;
+}
+
+.lexicon-content > h1 {
+    margin: 0 0 1.5rem;
+    color: #101b2d;
+    font-size: clamp(1.8rem, 4vw, 2.5rem);
+    letter-spacing: -0.04em;
+}
+
+.lexicon-entry {
+    padding: clamp(1.25rem, 4vw, 2.25rem);
+    border: 1px solid #dce4ef;
+    border-radius: 1rem;
+    background: #fff;
+    box-shadow: 0 12px 32px rgb(16 27 45 / 8%);
+}
+
+.lexicon-entry h2 {
+    margin: 0;
+    color: #101b2d;
+    font-size: clamp(1.5rem, 3vw, 2rem);
+    line-height: 1.2;
+}
+
+.lexicon-entry .lexicon-summary {
+    margin: 0.85rem 0 1.75rem;
+    padding: 1rem 1.15rem;
+    border-left: 4px solid #38bda7;
+    border-radius: 0 0.6rem 0.6rem 0;
+    color: #263a53;
+    background: #effbf8;
+    font-size: 1.05rem;
+    line-height: 1.7;
+}
+
+.lexicon-entry section {
+    margin-top: 1.5rem;
+}
+
+.lexicon-entry section h3 {
+    margin: 0 0 0.5rem;
+    color: #147c73;
+    font-size: 1.1rem;
+}
+
+.lexicon-entry p {
+    margin: 0.5rem 0;
+    color: #34445a;
+    line-height: 1.75;
+}
+
+.lexicon-entry strong {
+    color: #172b43;
+}
+
+.lexicon-loading,
+.lexicon-error {
+    padding: 1.25rem;
+    border: 1px solid #dce4ef;
+    border-radius: 0.75rem;
+    color: #34445a;
+    background: #fff;
 }
 
 @media (max-width: 700px) {

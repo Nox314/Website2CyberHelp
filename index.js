@@ -52,7 +52,7 @@ Promise.all([
     document.querySelector("#latest-article-description").textContent = "Please try again later.";
 });
 
-const lexiconMain = document.querySelector(".lexicon-main");
+const lexiconMain = document.querySelector("#lexicon-entries");
 
 if (lexiconMain) {
     const appArticleUrl = "./articles/a/app/";
@@ -74,7 +74,7 @@ if (lexiconMain) {
         const appArticle = document.createElement("article");
         appArticle.className = "lexicon-entry";
 
-        const heading = document.createElement("h1");
+        const heading = document.createElement("h2");
         heading.textContent = title.trim();
 
         const summaryParagraph = document.createElement("p");
@@ -91,7 +91,7 @@ if (lexiconMain) {
             if (knownHeading) {
                 section = document.createElement("section");
 
-                const sectionHeading = document.createElement("h2");
+                const sectionHeading = document.createElement("h3");
                 sectionHeading.textContent = line;
                 section.append(sectionHeading);
 

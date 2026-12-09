@@ -46,7 +46,14 @@
         </article>
     </nav>
 
-    <main class="lexicon-main"></main>
+    <main class="lexicon-main" aria-labelledby="lexicon-title">
+        <div class="lexicon-content">
+            <h1 id="lexicon-title">Cybersecurity Lexicon</h1>
+            <div class="lexicon-entries" id="lexicon-entries" aria-live="polite">
+                <p class="lexicon-loading">Loading lexicon entries…</p>
+            </div>
+        </div>
+    </main>
     <script src="index.js" defer></script>
 </body>
 </html>
