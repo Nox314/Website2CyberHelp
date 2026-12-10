@@ -55,71 +55,100 @@ Promise.all([
 const lexiconMain = document.querySelector("#lexicon-entries");
 
 if (lexiconMain) {
-    const appArticleUrl = "./articles/a/app/";
+    const lexiconArticles = [
+        {
+            name: "app",
+            url: "./articles/a/app/",
+            hasSummary: true
+        },
+        {
+            name: "ai",
+            url: "./articles/a/ai/",
+            hasSummary: false
+        }
+    ];
 
-    Promise.all([
-        fetch(`${appArticleUrl}title.txt`).then((response) => {
-            if (!response.ok) throw new Error("Could not load the app title.");
-            return response.text();
-        }),
-        fetch(`${appArticleUrl}summary.txt`).then((response) => {
-            if (!response.ok) throw new Error("Could not load the app summary.");
-            return response.text();
-        }),
-        fetch(`${appArticleUrl}article.txt`).then((response) => {
-            if (!response.ok) throw new Error("Could not load the app article.");
-            return response.text();
-        })
-    ]).then(([title, summary, article]) => {
-        const appArticle = document.createElement("article");
-        appArticle.className = "lexicon-entry";
+    const fetchText = (url, description) => fetch(url).then((response) => {
+        if (!response.ok) throw new Error(`Could not load the ${description}.`);
+        return response.text();
+    });
 
-        const heading = document.createElement("h2");
-        heading.textContent = title.trim();
+    Promise.all(lexiconArticles.map(async ({ name, url, hasSummary }) => {
+        const requests = [
+            fetchText(`${url}title.txt`, `${name} title`),
+            fetchText(`${url}article.txt`, `${name} article`)
+        ];
 
-        const summaryParagraph = document.createElement("p");
-        summaryParagraph.className = "lexicon-summary";
-        summaryParagraph.textContent = summary.trim();
+        if (hasSummary) {
+            requests.push(fetchText(`${url}summary.txt`, `${name} summary`));
+        }
 
-        appArticle.append(heading, summaryParagraph);
+        const [title, article, summary] = await Promise.all(requests);
+        return { name, title, article, summary };
+    })).then((entries) => {
+        const headingLabels = new Map([
+            ["definition", "Definition"],
+            ["term and origin", "Term and Origin"],
+            ["function and devices", "Function and Devices"],
+            ["acquisition and availability", "Acquisition and Availability"],
+            ["procurement and availability", "Acquisition and Availability"]
+        ]);
 
-        let section = null;
+        const renderedEntries = entries.map(({ name, title, article, summary }) => {
+            const entry = document.createElement("article");
+            entry.className = "lexicon-entry";
 
-        article.split("\n").map((line) => line.trim()).filter(Boolean).forEach((line) => {
-            const knownHeading = /^(Definition|Term and Origin|Function and Devices|Acquisition and Availability)$/.test(line);
+            const heading = document.createElement("h2");
+            heading.textContent = title.trim();
+            entry.append(heading);
 
-            if (knownHeading) {
-                section = document.createElement("section");
-
-                const sectionHeading = document.createElement("h3");
-                sectionHeading.textContent = line;
-                section.append(sectionHeading);
-
-                appArticle.append(section);
-            } else if (line.includes(":")) {
-                const [label, ...textParts] = line.split(":");
-                const paragraph = document.createElement("p");
-                const strong = document.createElement("strong");
-
-                strong.textContent = `${label.trim()}:`;
-                paragraph.append(strong, document.createTextNode(` ${textParts.join(":").trim()}`));
-
-                (section || appArticle).append(paragraph);
-            } else {
-                const paragraph = document.createElement("p");
-                paragraph.textContent = line;
-                (section || appArticle).append(paragraph);
+            if (summary) {
+                const summaryParagraph = document.createElement("p");
+                summaryParagraph.className = "lexicon-summary";
+                summaryParagraph.textContent = summary.trim();
+                entry.append(summaryParagraph);
             }
+
+            let section = null;
+
+            article.split("\n").map((line) => line.trim()).filter(Boolean).forEach((line) => {
+                const knownHeading = headingLabels.get(line.toLowerCase());
+
+                if (knownHeading) {
+                    section = document.createElement("section");
+
+                    const sectionHeading = document.createElement("h3");
+                    sectionHeading.textContent = knownHeading;
+                    section.append(sectionHeading);
+
+                    entry.append(section);
+                } else if (line.includes(":")) {
+                    const [label, ...textParts] = line.split(":");
+                    const paragraph = document.createElement("p");
+                    const strong = document.createElement("strong");
+
+                    strong.textContent = `${label.trim()}:`;
+                    paragraph.append(strong, document.createTextNode(` ${textParts.join(":").trim()}`));
+
+                    (section || entry).append(paragraph);
+                } else {
+                    const paragraph = document.createElement("p");
+                    paragraph.textContent = line;
+                    (section || entry).append(paragraph);
+                }
+            });
+
+            return entry;
         });
 
-        lexiconMain.replaceChildren(appArticle);
+        lexiconMain.replaceChildren(...renderedEntries);
     }).catch((error) => {
-        console.error("Unable to load the app lexicon article:", error);
+        console.error("Unable to load lexicon articles:", error);
         lexiconMain.replaceChildren();
 
         const errorMessage = document.createElement("p");
         errorMessage.className = "lexicon-error";
-        errorMessage.textContent = "The app article could not be loaded.";
+        errorMessage.textContent = "The lexicon articles could not be loaded.";
         lexiconMain.append(errorMessage);
     });
 }
