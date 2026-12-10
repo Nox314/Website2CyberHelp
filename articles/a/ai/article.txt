@@ -1,4 +1,5 @@
-Definition: AI (Artificial Intelligence) is a sub-field of computer science that deals with the development of systems capable of performing tasks that would normally require human intelligence.
+Definition
+AI (Artificial Intelligence) is a sub-field of computer science that deals with the development of systems capable of performing tasks that would normally require human intelligence.
 Term and origin
 Abbreviation: ‘AI’ stands for ‘Artificial Intelligence’.
 Technical term: It is an umbrella term for technologies that use machine learning methods, algorithms and neural networks to analyse data, recognise patterns and make independent decisions.
