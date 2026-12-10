@@ -43,38 +43,32 @@ if (latestArticle && latestArticleDismiss) {
     });
 }
 
-Promise.all([
-    fetch("./articles/new/title.txt").then((response) => {
-        if (!response.ok) throw new Error("Could not load the article title.");
-        return response.text();
-    }),
-    fetch("./articles/new/description.txt").then((response) => {
-        if (!response.ok) throw new Error("Could not load the article description.");
-        return response.text();
-    })
-]).then(([title, description]) => {
-    document.querySelector("#latest-article-title").textContent = title.trim();
-    document.querySelector("#latest-article-description").textContent = description.trim();
-}).catch((error) => {
-    console.error("Unable to load the latest article from articles/new/:", error);
-    document.querySelector("#latest-article-title").textContent = "Latest article unavailable";
-    document.querySelector("#latest-article-description").textContent = "Please try again later.";
-});
+if (document.querySelector("#latest-article-title")) {
+    Promise.all([
+        fetch("./articles/new/title.txt").then((response) => {
+            if (!response.ok) throw new Error("Could not load the article title.");
+            return response.text();
+        }),
+        fetch("./articles/new/description.txt").then((response) => {
+            if (!response.ok) throw new Error("Could not load the article description.");
+            return response.text();
+        })
+    ]).then(([title, description]) => {
+        document.querySelector("#latest-article-title").textContent = title.trim();
+        document.querySelector("#latest-article-description").textContent = description.trim();
+    }).catch((error) => {
+        console.error("Unable to load the latest article from articles/new/:", error);
+        document.querySelector("#latest-article-title").textContent = "Latest article unavailable";
+        document.querySelector("#latest-article-description").textContent = "Please try again later.";
+    });
+}
 
 const lexiconMain = document.querySelector("#lexicon-entries");
 
 if (lexiconMain) {
     const lexiconArticles = [
-        {
-            name: "app",
-            url: "./articles/a/app/",
-            hasSummary: true
-        },
-        {
-            name: "ai",
-            url: "./articles/a/ai/",
-            hasSummary: true
-        }
+        { name: "app", url: "./articles/a/app/", hasSummary: true },
+        { name: "ai", url: "./articles/a/ai/", hasSummary: true }
     ];
 
     const fetchText = (url, description) => fetch(url).then((response) => {
@@ -106,6 +100,7 @@ if (lexiconMain) {
         const renderedEntries = entries.map(({ name, title, article, summary }) => {
             const entry = document.createElement("article");
             entry.className = "lexicon-entry";
+            entry.dataset.name = name;
 
             const heading = document.createElement("h2");
             heading.textContent = title.trim();
@@ -129,7 +124,6 @@ if (lexiconMain) {
                     const sectionHeading = document.createElement("h3");
                     sectionHeading.textContent = knownHeading;
                     section.append(sectionHeading);
-
                     entry.append(section);
                 } else if (line.includes(":")) {
                     const [label, ...textParts] = line.split(":");
@@ -138,7 +132,6 @@ if (lexiconMain) {
 
                     strong.textContent = `${label.trim()}:`;
                     paragraph.append(strong, document.createTextNode(` ${textParts.join(":").trim()}`));
-
                     (section || entry).append(paragraph);
                 } else {
                     const paragraph = document.createElement("p");
@@ -151,6 +144,13 @@ if (lexiconMain) {
         });
 
         lexiconMain.replaceChildren(...renderedEntries);
+
+        const initialQuery = new URLSearchParams(window.location.search).get("q") || "";
+        const searchInput = document.querySelector("#site-search");
+        if (searchInput && initialQuery) {
+            searchInput.value = initialQuery;
+            filterLexicon(initialQuery);
+        }
     }).catch((error) => {
         console.error("Unable to load lexicon articles:", error);
         lexiconMain.replaceChildren();
@@ -159,5 +159,60 @@ if (lexiconMain) {
         errorMessage.className = "lexicon-error";
         errorMessage.textContent = "The lexicon articles could not be loaded.";
         lexiconMain.append(errorMessage);
+    });
+}
+
+const filterLexicon = (query) => {
+    const lexiconEntries = document.querySelectorAll(".lexicon-entry");
+    if (!lexiconEntries.length) return;
+
+    const normalizedQuery = query.trim().toLocaleLowerCase();
+    let matches = 0;
+
+    lexiconEntries.forEach((entry) => {
+        const matchesQuery = !normalizedQuery || entry.textContent.toLocaleLowerCase().includes(normalizedQuery);
+        entry.hidden = !matchesQuery;
+        if (matchesQuery) matches += 1;
+    });
+
+    let noResults = document.querySelector(".lexicon-no-results");
+    if (!matches && normalizedQuery) {
+        if (!noResults) {
+            noResults = document.createElement("p");
+            noResults.className = "lexicon-no-results";
+            noResults.textContent = `No lexicon entries found for “${query.trim()}”.`;
+            document.querySelector("#lexicon-entries")?.append(noResults);
+        } else {
+            noResults.textContent = `No lexicon entries found for “${query.trim()}”.`;
+            noResults.hidden = false;
+        }
+    } else if (noResults) {
+        noResults.hidden = true;
+    }
+};
+
+const searchForm = document.querySelector(".nav-search");
+const searchInput = document.querySelector("#site-search");
+
+if (searchForm && searchInput) {
+    searchForm.addEventListener("submit", (event) => {
+        event.preventDefault();
+        const query = searchInput.value.trim();
+
+        if (document.querySelector("#lexicon-entries")) {
+            filterLexicon(query);
+            const url = new URL(window.location.href);
+            if (query) url.searchParams.set("q", query);
+            else url.searchParams.delete("q");
+            window.history.replaceState({}, "", url);
+        } else if (query) {
+            window.location.href = `lexicon.html?q=${encodeURIComponent(query)}`;
+        }
+    });
+
+    searchInput.addEventListener("input", () => {
+        if (document.querySelector("#lexicon-entries")) {
+            filterLexicon(searchInput.value);
+        }
     });
 }
