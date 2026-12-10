@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Hidden Easter eggs on CyberHelp.">
+    <title>CyberHelp - EasterEGG‘s</title>
+    <link rel="stylesheet" href="./style.css">
+    <link rel="icon" href="./images/favicon.ico" type="image/x-icon">
+</head>
+<body>
+    <nav class="site-nav" aria-label="Main navigation">
+        <div class="nav-inner">
+            <a class="brand" href="index.html" aria-label="CyberHelp home">Cyber<span>Help</span></a>
+
+            <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="primary-navigation" aria-label="Open navigation menu">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+
+            <div class="nav-content" id="primary-navigation">
+                <ul class="nav-links">
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="lexicon.html">Lexicon</a></li>
+                    <li><a href="forum.html">Forum</a></li>
+                    <li><a href="about.html">About</a></li>
+                    <li><a href="eastereggs.html" class="active" aria-current="page">EasterEGG‘s</a></li>
+                </ul>
+                <form class="nav-search" role="search" action="./lexicon.html" method="get">
+                    <label class="visually-hidden" for="site-search">Search CyberHelp</label>
+                    <input id="site-search" name="q" type="search" placeholder="Search...">
+                    <button type="submit" aria-label="Submit search">⌕</button>
+                </form>
+            </div>
+        </div>
+    </nav>
+
+    <main class="lexicon-main" aria-labelledby="eastereggs-title">
+        <div class="lexicon-content">
+            <h1 id="eastereggs-title">EasterEGG‘s</h1>
+        </div>
+    </main>
+    <script src="index.js" defer></script>
+</body>
+</html>
