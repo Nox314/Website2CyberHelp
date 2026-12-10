@@ -3,10 +3,188 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Try classic Google Search Easter eggs, games, and playful surprises.">
+    <meta name="description" content="Explore playful Google Search tricks, mini-games, and interactive tools.">
     <title>CyberHelp - EasterEGG‘s</title>
     <link rel="stylesheet" href="./style.css">
     <link rel="icon" href="./images/favicon.ico" type="image/x-icon">
+    <style>
+        .easter-eggs-main {
+            min-height: calc(100vh - 76px);
+            padding-block: clamp(2.5rem, 7vw, 5.5rem);
+            background: radial-gradient(ellipse at 50% 0%, #e3f8f3 0, #f3f6fb 48rem);
+        }
+
+        .easter-eggs-content {
+            width: min(100%, 1080px);
+        }
+
+        .eggs-hero {
+            position: relative;
+            margin-bottom: 3rem;
+            padding: clamp(1.75rem, 5vw, 3.25rem);
+            overflow: hidden;
+            border: 1px solid rgb(255 255 255 / 12%);
+            border-radius: 1.25rem;
+            color: #eef5ff;
+            background: linear-gradient(125deg, #101b2d, #1b3850 75%, #176b69);
+            box-shadow: 0 18px 45px rgb(16 27 45 / 16%);
+        }
+
+        .eggs-hero::after {
+            position: absolute;
+            top: -4rem;
+            right: -2rem;
+            width: 15rem;
+            aspect-ratio: 1;
+            border: 1px solid rgb(255 255 255 / 12%);
+            border-radius: 50%;
+            box-shadow: 0 0 0 2rem rgb(255 255 255 / 3%), 0 0 0 4rem rgb(255 255 255 / 2%);
+            content: "";
+            pointer-events: none;
+        }
+
+        .eggs-eyebrow {
+            margin: 0 0 0.65rem;
+            color: #83eed9;
+            font-size: 0.76rem;
+            font-weight: 800;
+            letter-spacing: 0.15em;
+            text-transform: uppercase;
+        }
+
+        .eggs-hero h1 {
+            max-width: 700px;
+            margin: 0;
+            color: #fff;
+            font-size: clamp(2rem, 5vw, 3.4rem);
+            letter-spacing: -0.055em;
+            line-height: 1.08;
+        }
+
+        .eggs-intro {
+            max-width: 650px;
+            margin: 1rem 0 0;
+            color: #d7e5ef;
+            font-size: 1.02rem;
+            line-height: 1.7;
+        }
+
+        .eggs-section {
+            margin-top: 2.5rem;
+        }
+
+        .eggs-section-heading {
+            display: flex;
+            align-items: baseline;
+            gap: 0.75rem;
+            margin: 0 0 1rem;
+            color: #101b2d;
+            font-size: clamp(1.25rem, 3vw, 1.55rem);
+            letter-spacing: -0.025em;
+        }
+
+        .eggs-count {
+            color: #718198;
+            font-size: 0.82rem;
+            font-weight: 650;
+            letter-spacing: 0;
+        }
+
+        .eggs-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(min(100%, 230px), 1fr));
+            gap: 1rem;
+        }
+
+        .egg-card {
+            display: flex;
+            min-height: 188px;
+            flex-direction: column;
+            align-items: flex-start;
+            padding: 1.25rem;
+            border: 1px solid #dce4ef;
+            border-radius: 0.9rem;
+            background: rgb(255 255 255 / 92%);
+            box-shadow: 0 8px 22px rgb(16 27 45 / 5%);
+            transition: border-color 160ms ease, box-shadow 160ms ease, transform 160ms ease;
+        }
+
+        .egg-card:hover {
+            transform: translateY(-3px);
+            border-color: #9bded2;
+            box-shadow: 0 14px 28px rgb(16 27 45 / 9%);
+        }
+
+        .egg-card h3 {
+            margin: 0;
+            color: #13243a;
+            font-size: 1.08rem;
+            letter-spacing: -0.015em;
+        }
+
+        .egg-card p {
+            margin: 0.6rem 0 1.1rem;
+            color: #53647a;
+            font-size: 0.93rem;
+            line-height: 1.6;
+        }
+
+        .egg-card a {
+            display: inline-flex;
+            min-height: 40px;
+            align-items: center;
+            gap: 0.45rem;
+            margin-top: auto;
+            padding: 0.55rem 0.9rem;
+            border: 1px solid #cceee7;
+            border-radius: 0.55rem;
+            color: #10584f;
+            background: #e8f8f4;
+            font-size: 0.9rem;
+            font-weight: 750;
+            text-decoration: none;
+            transition: color 160ms ease, background-color 160ms ease, border-color 160ms ease;
+        }
+
+        .egg-card a::after {
+            content: "↗";
+            font-size: 1rem;
+        }
+
+        .egg-card a:hover {
+            border-color: #55d6be;
+            color: #101b2d;
+            background: #c9f3e9;
+        }
+
+        .egg-card a:focus-visible {
+            outline: 3px solid #147c73;
+            outline-offset: 3px;
+        }
+
+        .eggs-note {
+            margin: 2.5rem 0 0;
+            padding: 1rem 1.15rem;
+            border: 1px solid #dce4ef;
+            border-left: 4px solid #38bda7;
+            border-radius: 0.65rem;
+            color: #53647a;
+            background: #fff;
+            font-size: 0.9rem;
+            line-height: 1.65;
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            .egg-card,
+            .egg-card a {
+                transition: none;
+            }
+
+            .egg-card:hover {
+                transform: none;
+            }
+        }
+    </style>
 </head>
 <body>
     <nav class="site-nav" aria-label="Main navigation">
@@ -38,78 +216,49 @@
 
     <main class="lexicon-main easter-eggs-main" aria-labelledby="eastereggs-title">
         <div class="lexicon-content easter-eggs-content">
-            <p class="easter-eggs-eyebrow">A little search-engine fun</p>
-            <h1 id="eastereggs-title">Google Easter Eggs</h1>
-            <p class="easter-eggs-intro">Discover playful Google Search tricks and mini-games. Click “Try It” to open the corresponding Google search in a new tab.</p>
+            <header class="eggs-hero">
+                <p class="eggs-eyebrow">A little search-engine fun</p>
+                <h1 id="eastereggs-title">Google Easter Eggs</h1>
+                <p class="eggs-intro">Hidden surprises, quick games, and handy interactive Search features. Pick one to open its Google search in a new tab.</p>
+            </header>
 
-            <section aria-labelledby="tricks-title">
-                <h2 class="easter-eggs-section-title" id="tricks-title">Search tricks</h2>
-                <div class="easter-eggs-grid">
-                    <article class="easter-egg-card">
-                        <h3>Do a Barrel Roll</h3>
-                        <p>Watch the search results do a full spin.</p>
-                        <a class="easter-egg-button" href="https://www.google.com/search?q=do+a+barrel+roll" target="_blank" rel="noopener noreferrer">Try It</a>
-                    </article>
-                    <article class="easter-egg-card">
-                        <h3>Askew</h3>
-                        <p>The results page leans slightly to one side.</p>
-                        <a class="easter-egg-button" href="https://www.google.com/search?q=askew" target="_blank" rel="noopener noreferrer">Try It</a>
-                    </article>
-                    <article class="easter-egg-card">
-                        <h3>Recursion</h3>
-                        <p>Google suggests the same search again in a recursive joke.</p>
-                        <a class="easter-egg-button" href="https://www.google.com/search?q=recursion" target="_blank" rel="noopener noreferrer">Try It</a>
-                    </article>
-                    <article class="easter-egg-card">
-                        <h3>Anagram</h3>
-                        <p>See Google’s playful “Did you mean” anagram suggestion.</p>
-                        <a class="easter-egg-button" href="https://www.google.com/search?q=anagram" target="_blank" rel="noopener noreferrer">Try It</a>
-                    </article>
-                    <article class="easter-egg-card">
-                        <h3>Blink HTML</h3>
-                        <p>Search results may make the words “blink” and “HTML” blink.</p>
-                        <a class="easter-egg-button" href="https://www.google.com/search?q=blink+html" target="_blank" rel="noopener noreferrer">Try It</a>
-                    </article>
-                    <article class="easter-egg-card">
-                        <h3>Festivus</h3>
-                        <p>Look for a playful Festivus decoration on the results page.</p>
-                        <a class="easter-egg-button" href="https://www.google.com/search?q=festivus" target="_blank" rel="noopener noreferrer">Try It</a>
-                    </article>
+            <section class="eggs-section" aria-labelledby="tricks-title">
+                <h2 class="eggs-section-heading" id="tricks-title">Search surprises <span class="eggs-count">3 picks</span></h2>
+                <div class="eggs-grid">
+                    <article class="egg-card"><h3>Do a Barrel Roll</h3><p>Watch the Google results page spin all the way around.</p><a href="https://www.google.com/search?q=do+a+barrel+roll" target="_blank" rel="noopener noreferrer" aria-label="Try Do a Barrel Roll on Google (opens in a new tab)">Try It</a></article>
+                    <article class="egg-card"><h3>Askew</h3><p>The search results page gets a slight, playful tilt.</p><a href="https://www.google.com/search?q=askew" target="_blank" rel="noopener noreferrer" aria-label="Try Askew on Google (opens in a new tab)">Try It</a></article>
+                    <article class="egg-card"><h3>Recursion</h3><p>Search for recursion and Google loops back with a familiar suggestion.</p><a href="https://www.google.com/search?q=recursion" target="_blank" rel="noopener noreferrer" aria-label="Try Recursion on Google (opens in a new tab)">Try It</a></article>
                 </div>
             </section>
 
-            <section aria-labelledby="games-title">
-                <h2 class="easter-eggs-section-title" id="games-title">Games in Search</h2>
-                <div class="easter-eggs-grid">
-                    <article class="easter-egg-card">
-                        <h3>Pac-Man</h3>
-                        <p>Find the classic arcade game in Google’s search results.</p>
-                        <a class="easter-egg-button" href="https://www.google.com/search?q=pacman" target="_blank" rel="noopener noreferrer">Try It</a>
-                    </article>
-                    <article class="easter-egg-card">
-                        <h3>Snake</h3>
-                        <p>Play a quick round of the classic Snake game.</p>
-                        <a class="easter-egg-button" href="https://www.google.com/search?q=snake" target="_blank" rel="noopener noreferrer">Try It</a>
-                    </article>
-                    <article class="easter-egg-card">
-                        <h3>Solitaire</h3>
-                        <p>Start a game of Solitaire right from the search page.</p>
-                        <a class="easter-egg-button" href="https://www.google.com/search?q=solitaire" target="_blank" rel="noopener noreferrer">Try It</a>
-                    </article>
-                    <article class="easter-egg-card">
-                        <h3>Minesweeper</h3>
-                        <p>Test your luck and logic with Google’s Minesweeper game.</p>
-                        <a class="easter-egg-button" href="https://www.google.com/search?q=minesweeper" target="_blank" rel="noopener noreferrer">Try It</a>
-                    </article>
-                    <article class="easter-egg-card">
-                        <h3>Tic-Tac-Toe</h3>
-                        <p>Challenge Google to a quick game of noughts and crosses.</p>
-                        <a class="easter-egg-button" href="https://www.google.com/search?q=tic+tac+toe" target="_blank" rel="noopener noreferrer">Try It</a>
-                    </article>
+            <section class="eggs-section" aria-labelledby="games-title">
+                <h2 class="eggs-section-heading" id="games-title">Games in Search <span class="eggs-count">5 picks</span></h2>
+                <div class="eggs-grid">
+                    <article class="egg-card"><h3>Pac-Man</h3><p>Play the classic maze-chase arcade game from Search.</p><a href="https://www.google.com/search?q=pacman" target="_blank" rel="noopener noreferrer" aria-label="Try Pac-Man on Google (opens in a new tab)">Try It</a></article>
+                    <article class="egg-card"><h3>Snake</h3><p>Guide the snake around the board and try to beat your score.</p><a href="https://www.google.com/search?q=snake+game" target="_blank" rel="noopener noreferrer" aria-label="Try Snake on Google (opens in a new tab)">Try It</a></article>
+                    <article class="egg-card"><h3>Minesweeper</h3><p>Clear the board carefully without uncovering a mine.</p><a href="https://www.google.com/search?q=minesweeper" target="_blank" rel="noopener noreferrer" aria-label="Try Minesweeper on Google (opens in a new tab)">Try It</a></article>
+                    <article class="egg-card"><h3>Solitaire</h3><p>Deal yourself a classic card game right from Search.</p><a href="https://www.google.com/search?q=solitaire" target="_blank" rel="noopener noreferrer" aria-label="Try Solitaire on Google (opens in a new tab)">Try It</a></article>
+                    <article class="egg-card"><h3>Tic-Tac-Toe</h3><p>Play a quick round against a friend or the computer.</p><a href="https://www.google.com/search?q=tic+tac+toe" target="_blank" rel="noopener noreferrer" aria-label="Try Tic-Tac-Toe on Google (opens in a new tab)">Try It</a></article>
                 </div>
             </section>
 
-            <p class="easter-eggs-note">Google sometimes changes or retires Search features. If a game or effect is not shown, availability may vary by device, region, or time.</p>
+            <section class="eggs-section" aria-labelledby="tools-title">
+                <h2 class="eggs-section-heading" id="tools-title">Quick Search tools <span class="eggs-count">10 picks</span></h2>
+                <div class="eggs-grid">
+                    <article class="egg-card"><h3>Flip a Coin</h3><p>Give a virtual coin a toss when you need a random call.</p><a href="https://www.google.com/search?q=flip+a+coin" target="_blank" rel="noopener noreferrer" aria-label="Try Flip a Coin on Google (opens in a new tab)">Try It</a></article>
+                    <article class="egg-card"><h3>Roll Dice</h3><p>Roll virtual dice and choose the number of sides.</p><a href="https://www.google.com/search?q=roll+a+die" target="_blank" rel="noopener noreferrer" aria-label="Try Roll Dice on Google (opens in a new tab)">Try It</a></article>
+                    <article class="egg-card"><h3>Fidget Spinner</h3><p>Spin an on-screen fidget spinner for a moment of fun.</p><a href="https://www.google.com/search?q=fidget+spinner" target="_blank" rel="noopener noreferrer" aria-label="Try Fidget Spinner on Google (opens in a new tab)">Try It</a></article>
+                    <article class="egg-card"><h3>Metronome</h3><p>Set a tempo and keep time with an interactive metronome.</p><a href="https://www.google.com/search?q=metronome" target="_blank" rel="noopener noreferrer" aria-label="Try Metronome on Google (opens in a new tab)">Try It</a></article>
+                    <article class="egg-card"><h3>Timer</h3><p>Set a countdown timer directly from the results page.</p><a href="https://www.google.com/search?q=timer" target="_blank" rel="noopener noreferrer" aria-label="Try Timer on Google (opens in a new tab)">Try It</a></article>
+                    <article class="egg-card"><h3>Stopwatch</h3><p>Start a stopwatch for a quick timing challenge.</p><a href="https://www.google.com/search?q=stopwatch" target="_blank" rel="noopener noreferrer" aria-label="Try Stopwatch on Google (opens in a new tab)">Try It</a></article>
+                    <article class="egg-card"><h3>Color Picker</h3><p>Explore colors and copy a color value with Google’s picker.</p><a href="https://www.google.com/search?q=color+picker" target="_blank" rel="noopener noreferrer" aria-label="Try Color Picker on Google (opens in a new tab)">Try It</a></article>
+                    <article class="egg-card"><h3>Random Number</h3><p>Generate a random number and adjust the range.</p><a href="https://www.google.com/search?q=random+number+generator" target="_blank" rel="noopener noreferrer" aria-label="Try Random Number on Google (opens in a new tab)">Try It</a></article>
+                    <article class="egg-card"><h3>Breathing Exercise</h3><p>Follow a simple guided animation to slow down and reset.</p><a href="https://www.google.com/search?q=breathing+exercise" target="_blank" rel="noopener noreferrer" aria-label="Try Breathing Exercise on Google (opens in a new tab)">Try It</a></article>
+                    <article class="egg-card"><h3>Calculator</h3><p>Open a handy interactive calculator right in Search.</p><a href="https://www.google.com/search?q=calculator" target="_blank" rel="noopener noreferrer" aria-label="Try Calculator on Google (opens in a new tab)">Try It</a></article>
+                </div>
+            </section>
+
+            <p class="eggs-note">Search features can change and may vary by region, device, or account. These links open Google Search; a featured tool or game may not appear in every context.</p>
         </div>
     </main>
     <script src="index.js" defer></script>
