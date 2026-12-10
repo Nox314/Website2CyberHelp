@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="The page you’re looking for could not be found. Return to CyberHelp’s homepage.">
+    <meta name="theme-color" content="#101b2d">
+    <title>404 — Page Not Found | CyberHelp</title>
+    <link rel="icon" href="./images/favicon.ico" type="image/x-icon">
+    <style>
+        :root {
+            color-scheme: dark;
+            font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+            color: #eef5ff;
+            background: #101b2d;
+        }
+
+        * { box-sizing: border-box; }
+
+        body {
+            min-height: 100vh;
+            margin: 0;
+            display: grid;
+            place-items: center;
+            overflow: hidden;
+            background: radial-gradient(ellipse at 50% 45%, #1b3150 0%, #101b2d 62%, #0b1422 100%);
+        }
+
+        .sky {
+            position: fixed;
+            inset: 0;
+            overflow: hidden;
+            pointer-events: none;
+        }
+
+        .star {
+            position: absolute;
+            width: var(--size, 3px);
+            aspect-ratio: 1;
+            border-radius: 50%;
+            background: #d7fff8;
+            box-shadow: 0 0 12px 2px rgb(85 214 190 / 50%);
+            animation: twinkle var(--duration, 3s) ease-in-out infinite alternate;
+            animation-delay: var(--delay, 0s);
+        }
+
+        .star:nth-child(1) { top: 14%; left: 18%; --size: 4px; --duration: 2.4s; }
+        .star:nth-child(2) { top: 24%; left: 78%; --duration: 3.5s; --delay: -1s; }
+        .star:nth-child(3) { top: 72%; left: 13%; --size: 2px; --duration: 2.8s; --delay: -0.5s; }
+        .star:nth-child(4) { top: 82%; left: 83%; --size: 4px; --duration: 3.2s; --delay: -1.7s; }
+        .star:nth-child(5) { top: 45%; left: 8%; --size: 2px; --duration: 2.1s; --delay: -0.8s; }
+        .star:nth-child(6) { top: 56%; left: 91%; --duration: 3.8s; --delay: -2s; }
+        .star:nth-child(7) { top: 10%; left: 54%; --size: 2px; --duration: 2.7s; --delay: -1.4s; }
+        .star:nth-child(8) { top: 90%; left: 48%; --size: 2px; --duration: 3.1s; --delay: -0.3s; }
+
+        main {
+            position: relative;
+            width: min(100% - 2rem, 680px);
+            padding: clamp(2rem, 7vw, 4.5rem) 1.5rem;
+            text-align: center;
+            animation: arrive 700ms cubic-bezier(.2,.8,.2,1) both;
+        }
+
+        .brand {
+            display: inline-block;
+            margin-bottom: 2.2rem;
+            color: #fff;
+            font-size: 1.15rem;
+            font-weight: 800;
+            letter-spacing: -0.06em;
+            text-decoration: none;
+        }
+
+        .brand span { color: #55d6be; }
+
+        .planet-wrap {
+            position: relative;
+            width: 190px;
+            height: 150px;
+            margin: 0 auto 1.4rem;
+            display: grid;
+            place-items: center;
+        }
+
+        .planet {
+            width: 112px;
+            aspect-ratio: 1;
+            display: grid;
+            place-items: center;
+            border: 1px solid rgb(255 255 255 / 28%);
+            border-radius: 50%;
+            color: #101b2d;
+            background: linear-gradient(145deg, #8ff5df, #55d6be 58%, #2caeaa);
+            box-shadow: 0 0 55px rgb(85 214 190 / 28%), inset -12px -12px 25px rgb(16 27 45 / 16%);
+            font-size: 2.1rem;
+            font-weight: 900;
+            animation: float 4s ease-in-out infinite;
+        }
+
+        .orbit {
+            position: absolute;
+            inset: 26px 0;
+            border: 1px solid rgb(187 218 255 / 32%);
+            border-radius: 50%;
+            transform: rotate(-22deg);
+        }
+
+        .orbit::after {
+            position: absolute;
+            top: 12px;
+            right: 23px;
+            width: 10px;
+            aspect-ratio: 1;
+            border-radius: 50%;
+            background: #fff;
+            box-shadow: 0 0 14px #fff;
+            content: "";
+        }
+
+        .eyebrow {
+            margin: 0 0 0.6rem;
+            color: #55d6be;
+            font-size: 0.78rem;
+            font-weight: 800;
+            letter-spacing: 0.18em;
+            text-transform: uppercase;
+        }
+
+        h1 {
+            margin: 0;
+            color: #fff;
+            font-size: clamp(2rem, 7vw, 3.25rem);
+            letter-spacing: -0.055em;
+            line-height: 1.1;
+        }
+
+        .message {
+            max-width: 470px;
+            margin: 1rem auto 0;
+            color: #b9c8dc;
+            font-size: 1rem;
+            line-height: 1.7;
+        }
+
+        #missing-path {
+            display: inline-block;
+            max-width: 100%;
+            margin-top: 0.9rem;
+            padding: 0.4rem 0.7rem;
+            overflow-wrap: anywhere;
+            border: 1px solid rgb(255 255 255 / 12%);
+            border-radius: 0.5rem;
+            color: #9eb2cb;
+            background: rgb(255 255 255 / 4%);
+            font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+            font-size: 0.82rem;
+        }
+
+        .actions {
+            margin-top: 1.8rem;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 0.75rem;
+        }
+
+        .button {
+            min-height: 48px;
+            padding: 0.8rem 1.25rem;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.55rem;
+            border: 1px solid transparent;
+            border-radius: 0.7rem;
+            color: #101b2d;
+            background: #55d6be;
+            font: inherit;
+            font-weight: 750;
+            text-decoration: none;
+            cursor: pointer;
+            transition: transform 160ms ease, background-color 160ms ease, box-shadow 160ms ease;
+        }
+
+        .button:hover { transform: translateY(-2px); box-shadow: 0 8px 24px rgb(85 214 190 / 20%); }
+        .button:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
+        .button.secondary { border-color: rgb(255 255 255 / 20%); color: #e7eef8; background: rgb(255 255 255 / 6%); }
+        .button.secondary:hover { background: rgb(255 255 255 / 12%); }
+
+        @keyframes twinkle { from { opacity: 0.25; transform: scale(0.75); } to { opacity: 1; transform: scale(1.2); } }
+        @keyframes float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-8px); } }
+        @keyframes arrive { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: translateY(0); } }
+
+        @media (max-width: 420px) {
+            .actions { flex-direction: column; }
+            .button { width: 100%; }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            *, *::before, *::after {
+                animation-duration: 0.01ms !important;
+                animation-iteration-count: 1 !important;
+                scroll-behavior: auto !important;
+                transition-duration: 0.01ms !important;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="sky" aria-hidden="true">
+        <i class="star"></i><i class="star"></i><i class="star"></i><i class="star"></i>
+        <i class="star"></i><i class="star"></i><i class="star"></i><i class="star"></i>
+    </div>
+
+    <main>
+        <a class="brand" href="./index.html" aria-label="CyberHelp home">Cyber<span>Help</span></a>
+        <div class="planet-wrap" aria-hidden="true">
+            <div class="orbit"></div>
+            <div class="planet">404</div>
+        </div>
+        <p class="eyebrow">Lost in cyberspace</p>
+        <h1>Page not found</h1>
+        <p class="message">The page you’re looking for may have moved, been deleted, or never existed. Let’s get you back on track.</p>
+        <code id="missing-path" aria-label="Requested page"></code>
+        <div class="actions">
+            <a class="button" href="./index.html"><span aria-hidden="true">⌂</span> Go to homepage</a>
+            <button class="button secondary" id="go-back" type="button"><span aria-hidden="true">←</span> Go back</button>
+        </div>
+    </main>
+
+    <script>
+        // Show the requested URL safely as text, without interpreting it as HTML.
+        document.getElementById("missing-path").textContent = window.location.pathname;
+
+        // If this page was opened directly, send the visitor to the homepage.
+        document.getElementById("go-back").addEventListener("click", function () {
+            if (window.history.length > 1 && document.referrer && new URL(document.referrer).origin === window.location.origin) {
+                window.history.back();
+            } else {
+                window.location.href = "./index.html";
+            }
+        });
+    </script>
+</body>
+</html>
