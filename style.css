@@ -346,6 +346,107 @@ body {
     background: #fff;
 }
 
+/* Google Easter eggs page */
+.eas­ter-eggs-main {
+    min-height: calc(100vh - 76px);
+}
+
+.eas­ter-eggs-content {
+    width: min(100%, 1080px);
+}
+
+.eas­ter-eggs-eyebrow {
+    margin: 0 0 0.5rem;
+    color: #147c73;
+    font-size: 0.78rem;
+    font-weight: 800;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+}
+
+.eas­ter-eggs-content > h1 {
+    margin-bottom: 0.75rem;
+}
+
+.eas­ter-eggs-intro {
+    max-width: 680px;
+    margin: 0 0 2.25rem;
+    color: #44546a;
+    line-height: 1.7;
+}
+
+.eas­ter-eggs-section-title {
+    margin: 2rem 0 1rem;
+    color: #101b2d;
+    font-size: 1.35rem;
+}
+
+.eas­ter-eggs-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 245px), 1fr));
+    gap: 1rem;
+}
+
+.eas­ter-egg-card {
+    display: flex;
+    min-height: 190px;
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 1.25rem;
+    border: 1px solid #dce4ef;
+    border-radius: 0.9rem;
+    background: #fff;
+    box-shadow: 0 8px 24px rgb(16 27 45 / 6%);
+}
+
+.eas­ter-egg-card h3 {
+    margin: 0;
+    color: #101b2d;
+    font-size: 1.1rem;
+}
+
+.eas­ter-egg-card p {
+    margin: 0.65rem 0 1rem;
+    color: #44546a;
+    line-height: 1.6;
+}
+
+.eas­ter-egg-button {
+    min-height: 42px;
+    margin-top: auto;
+    padding: 0.65rem 1.1rem;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 0.6rem;
+    color: #101b2d;
+    background: #55d6be;
+    font-weight: 750;
+    text-decoration: none;
+    transition: background-color 160ms ease, transform 160ms ease;
+}
+
+.eas­ter-egg-button:hover {
+    background: #75e6d0;
+    transform: translateY(-1px);
+}
+
+.eas­ter-egg-button:focus-visible {
+    outline: 3px solid #147c73;
+    outline-offset: 3px;
+}
+
+.eas­ter-eggs-note {
+    margin: 2rem 0 0;
+    padding: 1rem 1.1rem;
+    border-left: 4px solid #38bda7;
+    border-radius: 0 0.6rem 0.6rem 0;
+    color: #34445a;
+    background: #e8f8f4;
+    font-size: 0.92rem;
+    line-height: 1.6;
+}
+
 @media (max-width: 700px) {
     .latest-article {
         grid-template-columns: minmax(100px, 35%) minmax(0, 1fr);
