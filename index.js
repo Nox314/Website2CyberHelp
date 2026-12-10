@@ -39,7 +39,7 @@ const latestArticleDismiss = document.querySelector(".latest-article-dismiss");
 
 if (latestArticle && latestArticleDismiss) {
     latestArticleDismiss.addEventListener("click", () => {
-        latestArticle.hidden = true;
+        latestArticle.remove();
     });
 }
 
