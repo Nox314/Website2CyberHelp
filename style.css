@@ -189,6 +189,7 @@ body {
 }
 
 .latest-article {
+    position: relative;
     display: grid;
     grid-template-columns: minmax(150px, 260px) minmax(0, 1fr);
     align-items: center;
@@ -197,6 +198,10 @@ body {
     margin: 0 auto;
     padding: 0.85rem 0 1rem;
     border-top: 1px solid rgb(255 255 255 / 12%);
+}
+
+.latest-article[hidden] {
+    display: none;
 }
 
 .latest-article-image {
@@ -215,7 +220,32 @@ body {
 
 .latest-article-content {
     min-width: 0;
-    padding: 0.5rem 0;
+    padding: 0.5rem 3.25rem 0.5rem 0;
+}
+
+.latest-article-dismiss {
+    position: absolute;
+    top: 0.85rem;
+    right: 0;
+    display: grid;
+    width: 40px;
+    height: 40px;
+    place-items: center;
+    border: 1px solid rgb(255 255 255 / 25%);
+    border-radius: 50%;
+    color: #fff;
+    background: rgb(255 255 255 / 8%);
+    font: inherit;
+    font-size: 1.5rem;
+    line-height: 1;
+    cursor: pointer;
+}
+
+.latest-article-dismiss:hover,
+.latest-article-dismiss:focus-visible {
+    background: rgb(255 255 255 / 18%);
+    outline: 2px solid #55d6be;
+    outline-offset: 2px;
 }
 
 .latest-article-label {
