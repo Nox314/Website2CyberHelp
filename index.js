@@ -166,17 +166,19 @@ const filterLexicon = (query) => {
     const lexiconEntries = document.querySelectorAll(".lexicon-entry");
     if (!lexiconEntries.length) return;
 
-    const normalizedQuery = query.trim().toLocaleLowerCase();
+    // Match complete words so, for example, "AI" does not match inside "availability".
+    const queryWords = query.toLocaleLowerCase().match(/[\p{L}\p{N}]+/gu) || [];
     let matches = 0;
 
     lexiconEntries.forEach((entry) => {
-        const matchesQuery = !normalizedQuery || entry.textContent.toLocaleLowerCase().includes(normalizedQuery);
+        const entryWords = new Set(entry.textContent.toLocaleLowerCase().match(/[\p{L}\p{N}]+/gu) || []);
+        const matchesQuery = queryWords.every((word) => entryWords.has(word));
         entry.hidden = !matchesQuery;
         if (matchesQuery) matches += 1;
     });
 
     let noResults = document.querySelector(".lexicon-no-results");
-    if (!matches && normalizedQuery) {
+    if (!matches && queryWords.length) {
         if (!noResults) {
             noResults = document.createElement("p");
             noResults.className = "lexicon-no-results";
