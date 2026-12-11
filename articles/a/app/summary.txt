@@ -1,1 +1,1 @@
-An App is short for application and ist a program desined to perform specific tasks on moblie devices like smartphones and tablets.
+An app is short for application: a software program designed to perform specific tasks on devices such as smartphones and tablets.
