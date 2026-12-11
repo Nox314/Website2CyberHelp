@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Learn about CyberHelp, its cybersecurity resources, and the people behind the project.">
+    <title>CyberHelp - About</title>
+    <link rel="stylesheet" href="./style.css">
+    <link rel="icon" href="./images/favicon.ico" type="image/x-icon">
+</head>
+<body>
+    <nav class="site-nav" aria-label="Main navigation">
+        <div class="nav-inner">
+            <a class="brand" href="index.html" aria-label="CyberHelp home">Cyber<span>Help</span></a>
+
+            <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="primary-navigation" aria-label="Open navigation menu">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+
+            <div class="nav-content" id="primary-navigation">
+                <ul class="nav-links">
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="lexicon.html">Lexicon</a></li>
+                    <li><a href="forum.html">Forum</a></li>
+                    <li><a href="about.html" class="active" aria-current="page">About</a></li>
+                    <li><a href="eastereggs.html">EasterEGG‘s</a></li>
+                </ul>
+                <form class="nav-search" role="search" action="./lexicon.html" method="get">
+                    <label class="visually-hidden" for="site-search">Search CyberHelp</label>
+                    <input id="site-search" name="q" type="search" placeholder="Search...">
+                    <button type="submit" aria-label="Submit search">⌕</button>
+                </form>
+            </div>
+        </div>
+    </nav>
+
+    <main class="easter-eggs-main" aria-labelledby="about-title">
+        <div class="easter-eggs-content">
+            <header class="eggs-hero">
+                <p class="eggs-eyebrow">About CyberHelp</p>
+                <h1 id="about-title">A place to explore cybersecurity</h1>
+                <p class="eggs-intro">CyberHelp is a small web project for exploring cybersecurity topics, learning useful terminology, and discovering related resources in one approachable place.</p>
+            </header>
+
+            <section class="eggs-section" aria-labelledby="about-project-title">
+                <h2 class="eggs-section-heading" id="about-project-title">About the project</h2>
+                <p class="easter-eggs-intro">The site brings together educational content and interactive touches. It is built as a lightweight website, with its pages and learning materials available directly in the repository.</p>
+            </section>
+
+            <section class="eggs-section" aria-labelledby="about-features-title">
+                <h2 class="eggs-section-heading" id="about-features-title">What you can find here</h2>
+                <div class="eggs-grid">
+                    <article class="egg-card">
+                        <h3>Cybersecurity lexicon</h3>
+                        <p>Browse introductory entries and use the site search to find terms in the lexicon.</p>
+                        <a href="lexicon.html">Explore the lexicon</a>
+                    </article>
+                    <article class="egg-card">
+                        <h3>Articles and resources</h3>
+                        <p>Read the educational material published with the project, including the latest featured article.</p>
+                        <a href="lexicon.html">Browse learning content</a>
+                    </article>
+                    <article class="egg-card">
+                        <h3>Easter eggs</h3>
+                        <p>Take a break from studying and explore the site's lighter, playful side.</p>
+                        <a href="eastereggs.html">Find the Easter eggs</a>
+                    </article>
+                </div>
+            </section>
+
+            <section class="eggs-section" aria-labelledby="about-people-title">
+                <h2 class="eggs-section-heading" id="about-people-title">People behind the project</h2>
+                <p class="easter-eggs-intro">CyberHelp is associated with these GitHub accounts. Visit their profiles to learn more about their work and contributions.</p>
+                <div class="eggs-grid">
+                    <article class="egg-card">
+                        <h3>Nox314</h3>
+                        <p>Owner of the CyberHelp website repository.</p>
+                        <a href="https://github.com/Nox314" target="_blank" rel="noopener noreferrer">View Nox314's GitHub profile</a>
+                    </article>
+                    <article class="egg-card">
+                        <h3>Pegasuxpro</h3>
+                        <p>A project contributor credited alongside Nox314.</p>
+                        <a href="https://github.com/Pegasuxpro" target="_blank" rel="noopener noreferrer">View Pegasuxpro's GitHub profile</a>
+                    </article>
+                </div>
+            </section>
+
+            <p class="eggs-note">CyberHelp is an educational resource. Keep exploring, verify important information with trusted sources, and use cybersecurity knowledge responsibly.</p>
+        </div>
+    </main>
+    <script src="index.js" defer></script>
+</body>
+</html>
