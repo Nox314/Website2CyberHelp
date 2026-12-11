@@ -187,6 +187,40 @@
         .button.secondary { border-color: rgb(255 255 255 / 20%); color: #e7eef8; background: rgb(255 255 255 / 6%); }
         .button.secondary:hover { background: rgb(255 255 255 / 12%); }
 
+        .about-shell {
+            position: fixed;
+            right: 1.5rem;
+            bottom: 1rem;
+            left: 1.5rem;
+        }
+
+        .about-footer {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 1rem;
+            padding-top: 1rem;
+            border-top: 1px solid rgb(255 255 255 / 16%);
+            color: #9eb2cb;
+            font-size: 0.76rem;
+            text-align: left;
+        }
+
+        .about-footer-link {
+            color: #8ff5df;
+            font-size: 0.85rem;
+            font-weight: 750;
+            text-decoration: none;
+        }
+
+        .about-footer-link:hover {
+            text-decoration: underline;
+            text-underline-offset: 4px;
+        }
+
+        .about-footer-link span { padding-left: 0.35rem; }
+
         @keyframes twinkle { from { opacity: 0.25; transform: scale(0.75); } to { opacity: 1; transform: scale(1.2); } }
         @keyframes float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-8px); } }
         @keyframes arrive { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: translateY(0); } }
@@ -194,6 +228,8 @@
         @media (max-width: 420px) {
             .actions { flex-direction: column; }
             .button { width: 100%; }
+            .about-shell { right: 1rem; left: 1rem; }
+            .about-footer { justify-content: center; text-align: center; }
         }
 
         @media (prefers-reduced-motion: reduce) {
@@ -227,6 +263,13 @@
             <button class="button secondary" id="go-back" type="button"><span aria-hidden="true">←</span> Go back</button>
         </div>
     </main>
+
+    <div class="about-shell">
+        <footer class="about-footer">
+            <a class="about-footer-link" href="lexicon.html">Looking for a term? Browse the lexicon <span aria-hidden="true">→</span></a>
+            <span>CyberHelp <span aria-hidden="true">·</span> An information platform</span>
+        </footer>
+    </div>
 
     <script>
         // Show the requested URL safely as text, without interpreting it as HTML.
