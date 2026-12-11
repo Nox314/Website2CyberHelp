@@ -40,7 +40,7 @@ body {
     color: #55d6be;
 }
 
-/* The hamburger replaces the full navigation links at every screen size. */
+/* The hamburger is reserved for viewports where the full navigation does not fit. */
 .nav-toggle {
     display: grid;
     width: 46px;
@@ -662,6 +662,45 @@ body {
 
     #latest-article-description {
         font-size: 0.78rem;
+    }
+}
+
+@media (min-width: 901px) {
+    .nav-inner {
+        gap: 1.5rem;
+    }
+
+    .nav-toggle {
+        display: none;
+    }
+
+    .nav-content {
+        position: static;
+        display: flex;
+        flex-direction: row;
+        align-items: center;
+        gap: 1rem;
+        width: auto;
+        padding: 0;
+        border-top: 0;
+        background: transparent;
+        box-shadow: none;
+    }
+
+    .nav-links {
+        flex-direction: row;
+        gap: 0.1rem;
+    }
+
+    .nav-links a {
+        padding: 0.7rem 0.75rem;
+        font-size: 0.9rem;
+        white-space: nowrap;
+    }
+
+    .nav-search {
+        width: 190px;
+        flex: 0 0 190px;
     }
 }
 
